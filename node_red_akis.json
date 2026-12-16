@@ -1,0 +1,422 @@
+[
+ {
+  "id": "tab1",
+  "type": "tab",
+  "label": "Hava Istasyonu",
+  "disabled": false,
+  "info": ""
+ },
+ {
+  "id": "broker",
+  "type": "mqtt-broker",
+  "name": "HiveMQ",
+  "broker": "broker.hivemq.com",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "closeTopic": "",
+  "willTopic": ""
+ },
+ {
+  "id": "ui_base",
+  "type": "ui-base",
+  "name": "Hava Istasyonu",
+  "path": "/dashboard",
+  "includeClientData": true,
+  "acceptsClientConfig": [
+   "ui-notification",
+   "ui-control"
+  ],
+  "showPathInSidebar": false,
+  "showPageTitle": true,
+  "navigationStyle": "default",
+  "titleBarStyle": "default"
+ },
+ {
+  "id": "ui_theme",
+  "type": "ui-theme",
+  "name": "Tema",
+  "colors": {
+   "surface": "#0094ce",
+   "primary": "#0094ce",
+   "bgPage": "#eeeeee",
+   "groupBg": "#ffffff",
+   "groupOutline": "#cccccc"
+  },
+  "sizes": {
+   "pagePadding": "12px",
+   "groupGap": "12px",
+   "groupBorderRadius": "4px",
+   "widgetGap": "12px"
+  }
+ },
+ {
+  "id": "ui_page",
+  "type": "ui-page",
+  "name": "Hava",
+  "ui": "ui_base",
+  "path": "/page1",
+  "icon": "home",
+  "layout": "grid",
+  "theme": "ui_theme",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 1,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "ui_group",
+  "type": "ui-group",
+  "name": "Olcumler",
+  "page": "ui_page",
+  "width": "12",
+  "height": "1",
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "mqtt_in",
+  "type": "mqtt in",
+  "z": "tab1",
+  "name": "ESP32 verisi",
+  "topic": "baun/hava-ulku-7421/veri",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "broker",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 130,
+  "y": 200,
+  "wires": [
+   [
+    "fn",
+    "dbg"
+   ]
+  ]
+ },
+ {
+  "id": "dbg",
+  "type": "debug",
+  "z": "tab1",
+  "name": "ham veri",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "x": 340,
+  "y": 120,
+  "wires": []
+ },
+ {
+  "id": "fn",
+  "type": "function",
+  "z": "tab1",
+  "name": "Degerlere ayir",
+  "func": "const d = msg.payload;\nif (typeof d !== 'object') return null;\nreturn [\n {payload: d.sicaklik},\n {payload: d.nem},\n {payload: d.basinc},\n {payload: d.uv},\n {payload: d.yagmur},\n {payload: d.sicaklik, topic: 'Sicaklik (C)'}\n];",
+  "outputs": 6,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 340,
+  "y": 200,
+  "wires": [
+   [
+    "g1"
+   ],
+   [
+    "g2"
+   ],
+   [
+    "g3"
+   ],
+   [
+    "g4"
+   ],
+   [
+    "g5"
+   ],
+   [
+    "ch"
+   ]
+  ]
+ },
+ {
+  "id": "g1",
+  "type": "ui-gauge",
+  "z": "tab1",
+  "name": "Sicaklik",
+  "group": "ui_group",
+  "order": 1,
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "Sicaklik",
+  "units": "C",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": -10,
+    "color": "#3b82f6"
+   },
+   {
+    "from": 15,
+    "color": "#5cd65c"
+   },
+   {
+    "from": 30,
+    "color": "#ef4444"
+   }
+  ],
+  "min": -10,
+  "max": 50,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 600,
+  "y": 100,
+  "wires": []
+ },
+ {
+  "id": "g2",
+  "type": "ui-gauge",
+  "z": "tab1",
+  "name": "Nem",
+  "group": "ui_group",
+  "order": 2,
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "Nem",
+  "units": "%",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": 0,
+    "color": "#0094ce"
+   }
+  ],
+  "min": 0,
+  "max": 100,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 600,
+  "y": 160,
+  "wires": []
+ },
+ {
+  "id": "g3",
+  "type": "ui-gauge",
+  "z": "tab1",
+  "name": "Basinc",
+  "group": "ui_group",
+  "order": 3,
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "Basinc",
+  "units": "hPa",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": 950,
+    "color": "#8b5cf6"
+   }
+  ],
+  "min": 950,
+  "max": 1050,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 600,
+  "y": 220,
+  "wires": []
+ },
+ {
+  "id": "g4",
+  "type": "ui-gauge",
+  "z": "tab1",
+  "name": "UV Indeksi",
+  "group": "ui_group",
+  "order": 4,
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "UV Indeksi",
+  "units": "",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": 0,
+    "color": "#5cd65c"
+   },
+   {
+    "from": 3,
+    "color": "#facc15"
+   },
+   {
+    "from": 6,
+    "color": "#f97316"
+   },
+   {
+    "from": 8,
+    "color": "#ef4444"
+   }
+  ],
+  "min": 0,
+  "max": 11,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 600,
+  "y": 280,
+  "wires": []
+ },
+ {
+  "id": "g5",
+  "type": "ui-gauge",
+  "z": "tab1",
+  "name": "Yagmur",
+  "group": "ui_group",
+  "order": 5,
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "Yagmur",
+  "units": "%",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": 0,
+    "color": "#0094ce"
+   }
+  ],
+  "min": 0,
+  "max": 100,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 600,
+  "y": 340,
+  "wires": []
+ },
+ {
+  "id": "ch",
+  "type": "ui-chart",
+  "z": "tab1",
+  "name": "Sicaklik gecmisi",
+  "group": "ui_group",
+  "label": "Sicaklik gecmisi",
+  "order": 6,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "",
+  "xAxisPropertyType": "timestamp",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "auto",
+  "yAxisLabel": "C",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "",
+  "ymax": "",
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "circle",
+  "pointRadius": 4,
+  "showLegend": false,
+  "removeOlder": 1,
+  "removeOlderUnit": "3600",
+  "removeOlderPoints": "",
+  "colors": [
+   "#0095ff",
+   "#ff7f0e",
+   "#2ca02c"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 12,
+  "height": 5,
+  "className": "",
+  "interpolation": "linear",
+  "x": 610,
+  "y": 400,
+  "wires": [
+   []
+  ]
+ }
+]
