@@ -9,8 +9,8 @@
 #include <Adafruit_BME280.h>
 
 // ====== BUNLARI KENDINIZE GORE DOLDURUN ======
-const char* WIFI_SSID = "Xiaomi 14T";
-const char* WIFI_PASS = "marsupilami";
+const char* WIFI_SSID = "WIFI_ADINIZ";
+const char* WIFI_PASS = "WIFI_SIFRENIZ";
 // =============================================
 
 #define UV_PIN 34
