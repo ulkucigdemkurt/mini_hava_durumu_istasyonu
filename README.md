@@ -113,8 +113,10 @@ Kodun başındaki ayarlar:
 
 | Ayar | Varsayılan | Anlamı |
 |---|---|---|
-| `SLEEP_SEC` | 30 | Uyku süresi (saniye) |
+| `SLEEP_SEC` | 20 | Uyku süresi (saniye) |
 | `SHOW_MS` | 10000 | Uyanıkken OLED'in yanık kalma süresi (ms) |
+| `LIVE_INTERVAL_MS` | 5000 | Canlı modda ölçüm aralığı (ms) |
+| `LIVE_MAX_MS` | 300000 | Canlı mod en fazla bu kadar sürer (5 dk), sonra otomatik uykuya geçer |
 | `MQTT_SERVER` | `broker.hivemq.com` | MQTT broker adresi |
 | `MQTT_TOPIC` | `baun/hava-ulku-7421/veri` | Verinin gönderildiği konu (topic) |
 | `WAKE_BTN` | `GPIO_NUM_27` | Uyandırma butonu pini |
@@ -171,11 +173,18 @@ Her döngüde ESP32 şunları yapar:
 1. Uyanır, sensörleri okur.
 2. Wi-Fi'ye bağlanır, MQTT ile gönderir.
 3. OLED'de değerleri 10 saniye gösterir.
-4. Ekranı ve Wi-Fi'yi kapatıp **30 saniye** deep sleep'e geçer.
+4. Ekranı ve Wi-Fi'yi kapatıp **20 saniye** deep sleep'e geçer.
 
 Uyanma nedeni Serial Monitor'de yazar (`Sebep: zamanlayici` ya da `Sebep: BUTON`), uyanma sayısı da OLED'de görünür. Sayaç uykuda `RTC_DATA_ATTR` ile korunur.
 
-**Buton** uykuda iken basılırsa ESP32 hemen uyanır ve ölçüm yapıp gönderir (`ext0` uyandırma, GPIO27, basınca LOW). Ekran yanıkken (uyanıkken) basmanın bir etkisi yoktur.
+**Buton = canlı mod anahtarı.** Kart normalde hep deep sleep döngüsünde kalır. Buton yalnızca canlı modu açıp kapatır:
+
+- **Uykudayken bas:** kart hemen uyanır (`ext0`, GPIO27, basınca LOW), ekranda "CANLI MOD" yazar ve uyanık kalıp her 5 saniyede bir ölçüp gönderir.
+- **Ekran açıkken (10 sn) bas:** aynı şekilde canlı moda geçer.
+- **Canlı moddayken tekrar bas:** ekranda "CANLI MOD KAPANIYOR" yazar, kart deep sleep döngüsüne döner.
+- Butona basılmazsa canlı mod 5 dakika sonra kendiliğinden kapanır.
+
+Buton bir kesme (interrupt) ile okunur, bu yüzden Wi-Fi bağlanırken bile basış kaçmaz.
 
 Not: Kart USB/adaptör ile beslendiği ve sensörler uyku sırasında da 3V3'te açık kaldığı için bu düzende gerçek bir enerji tasarrufu olmaz. Deep sleep işlevsel olarak gösterilmiştir. Gerçek tasarruf pille çalışmada anlamlıdır.
 
@@ -194,7 +203,7 @@ Not: Kart USB/adaptör ile beslendiği ve sensörler uyku sırasında da 3V3'te 
 | `Wi-Fi: BAGLANAMADI` | Ağ 2,4 GHz olmalı. Ad ve şifreyi kontrol edin. Hotspot kullanıyorsanız açık olmalı. |
 | `MQTT: gonderilemedi` | İnternet yok ya da broker'a ulaşılamıyor. Topic'in Node-RED'dekiyle aynı olduğunu kontrol edin. |
 | Panel boş | Node-RED sağ taraftaki **debug** sekmesinde veri geliyor mu bakın. Topic ve Deploy'u kontrol edin. |
-| Buton uyandırmıyor | Kablo **D27** sütununda olmalı (kart üzerindeki yazıya bakın). Kablo uçları erkek olmalı, bacaklar çapraz seçilmeli. Ekran yanıkken değil, uykudayken basın. |
+| Buton uyandırmıyor | Kablo **D27** sütununda olmalı (kart üzerindeki yazıya bakın). Kablo uçları erkek olmalı, bacaklar çapraz seçilmeli. Basışı 300 ms içinde tekrar saymaz (sıçrama koruması). |
 | UV hep aynı | Kapalı ortamda normal. Güneşte ya da UV ışığında test edin. |
 
 ## Güvenlik notu
