@@ -150,7 +150,7 @@ Herkese açık bir broker kullanıldığı için topic'i kendinize özel tutun. 
 2. Tarayıcıda `http://localhost:1880` adresini açın.
 3. Menü (☰) → **Manage palette** → **Install** sekmesinden `@flowfuse/node-red-dashboard` paketini kurun.
 4. Menü → **Import** ile [`node_red/node_red_akis.json`](node_red/node_red_akis.json) dosyasını içe aktarın ve **Deploy**'a basın.
-5. Paneli `http://localhost:1880/havadurumu` adresinde açın.
+5. Paneli `http://localhost:1880/dashboard` adresinde açın.
 
 Panel tek ekrana sığar (kaydırma gerekmez), koyu temalıdır ve ESP32'den gelen MQTT verisini canlı gösterir:
 

@@ -27,7 +27,7 @@
   "id": "hv_base",
   "type": "ui-base",
   "name": "Mini Hava Durumu İstasyonu",
-  "path": "/havadurumu",
+  "path": "/dashboard",
   "includeClientData": true,
   "acceptsClientConfig": [
    "ui-notification",
@@ -46,8 +46,8 @@
    "surface": "#0b1220",
    "primary": "#06b6d4",
    "bgPage": "#0b1220",
-   "groupBg": "transparent",
-   "groupOutline": "transparent"
+   "groupBg": "#0b1220",
+   "groupOutline": "#0b1220"
   },
   "sizes": {
    "pagePadding": "0px",
@@ -117,7 +117,7 @@
   "width": 0,
   "height": 0,
   "head": "",
-  "format": "/* Sayfa genel görünümü: koyu degrade, üst çubuk ve grup kartı gizli */\n.v-application, .v-application__wrap, .v-main, body { background: radial-gradient(1200px 700px at 15% -10%, #134e6b 0%, transparent 60%), radial-gradient(1000px 600px at 100% 110%, #3b2a7a 0%, transparent 55%), #0b1220 !important; }\n.v-toolbar, header.v-app-bar, .v-app-bar { display: none !important; }\n.v-main { padding-top: 0 !important; --v-layout-top: 0px !important; }\n.hv-grp, .hv-grp.nrdb-ui-group, .nrdb-ui-group.hv-grp { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }\n.hv-grp .v-card-title, .hv-grp .nrdb-ui-group-title { display: none !important; }\n.nrdb-ui-page, .nrdb-layout--grid { padding: 14px !important; }\n",
+  "format": "/* Sayfa genel görünümü: koyu degrade, üst çubuk ve grup kartı gizli */\n.v-application, .v-application__wrap, .v-main, body { background: radial-gradient(1200px 700px at 15% -10%, #134e6b 0%, transparent 60%), radial-gradient(1000px 600px at 100% 110%, #3b2a7a 0%, transparent 55%), #0b1220 !important; }\n.v-toolbar, header.v-app-bar, .v-app-bar { display: none !important; }\n.v-main { padding-top: 0 !important; --v-layout-top: 0px !important; }\n.hv-grp, .hv-grp.nrdb-ui-group, .nrdb-ui-group.hv-grp { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }\n.hv-grp .v-card-title, .hv-grp .nrdb-ui-group-title { display: none !important; }\n.nrdb-ui-page, .nrdb-layout--grid { padding: 14px !important; }\n.hv-grp .v-card, .hv-grp .v-card.v-card--variant-outlined { background: transparent !important; border: none !important; box-shadow: none !important; }\n.hv-grp .v-card-text { padding: 0 !important; }\n",
   "storeOutMessages": false,
   "passthru": false,
   "resendOnRefresh": true,
