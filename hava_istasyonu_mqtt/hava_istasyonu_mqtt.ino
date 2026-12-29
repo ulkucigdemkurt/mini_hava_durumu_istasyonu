@@ -23,7 +23,7 @@ const char* MQTT_TOPIC  = "baun/hava-ulku-7421/veri";   // Node-RED'deki topic i
 const uint32_t SLEEP_SEC   = 20;     // uyku suresi (saniye)
 const unsigned long SHOW_MS = 10000; // normal uyanista ekranda gorunme suresi (butona basilirsa canli mod)
 const unsigned long WIFI_TIMEOUT_MS = 15000;
-const unsigned long LIVE_INTERVAL_MS = 5000;   // canli modda olcum araligi
+const unsigned long LIVE_INTERVAL_MS = 2000;   // canli modda olcum araligi
 const unsigned long LIVE_MAX_MS = 300000;      // canli mod en fazla 5 dk, sonra otomatik uyku
 
 #define WAKE_BTN GPIO_NUM_27   // buton: bir bacagi D27, diger bacagi GND
@@ -41,6 +41,7 @@ WiFiClient wifiClient;
 PubSubClient mqtt(wifiClient);
 
 bool oledOk = false, bmeOk = false;
+bool keepMqtt = false;   // canli modda MQTT baglantisi acik kalir (hizli guncelleme)
 float t = 0, h = 0, p = 0, uvIndex = 0;
 int uvMv = 0, rainMv = 0, rainPct = 0;
 
@@ -90,7 +91,7 @@ bool sendMqtt(const String& data) {
   bool ok = mqtt.publish(MQTT_TOPIC, data.c_str(), true);
   mqtt.loop();
   delay(200);          // paketin gitmesi icin kisa bekleme
-  mqtt.disconnect();
+    if (!keepMqtt) mqtt.disconnect();
   return ok;
 }
 
@@ -170,6 +171,7 @@ void goToSleep() {
 // Canli mod: uyanik kal, her LIVE_INTERVAL_MS'de olc ve gonder. Butona basinca ya da sure dolunca cik.
 void liveMode() {
   Serial.println("CANLI MOD basladi (cikis: butona bas)");
+  keepMqtt = true;
   unsigned long start = millis();
   while (millis() - start < LIVE_MAX_MS) {
     readSensors();
