@@ -152,7 +152,8 @@ Herkese açık bir broker kullanıldığı için topic'i kendinize özel tutun. 
 4. Menü → **Import** ile [`node_red/node_red_akis.json`](node_red/node_red_akis.json) dosyasını içe aktarın ve **Deploy**'a basın.
 5. Paneli `http://localhost:1880/dashboard` adresinde açın.
 
-Panel tek ekrana sığar (kaydırma gerekmez), koyu temalıdır ve ESP32'den gelen MQTT verisini canlı gösterir:
+Panel tek ekrana sığar (kaydırma gerekmez), koyu temalıdır ve ESP32'den gelen MQTT verisini canlı gösterir. Üzerinde **buğulu cam efekti** vardır: sis yoğunluğu nem değerine göre değişir, yağmur sensörü ıslaklık gösterirse cama damlalar düşer ve süzülür. Fareyi gezdirerek camı silebilirsiniz, sis yavaşça geri gelir.
+
 
 - Sıcaklık, nem, basınç, UV indeksi ve yağmur kartları (renkli çubuk ve kısa yorum: "Konforlu", "Düşük basınç", "Kuru" gibi).
 - Sıcaklık ve nem için geçmiş grafiği (son 90 ölçüm, tarayıcıda saklanır).
