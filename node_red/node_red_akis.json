@@ -1,13 +1,13 @@
 [
  {
-  "id": "tab1",
+  "id": "hv_tab",
   "type": "tab",
-  "label": "Mini Hava Durumu İstasyonu",
+  "label": "Hava Durumu Paneli",
   "disabled": false,
   "info": ""
  },
  {
-  "id": "broker",
+  "id": "hv_broker",
   "type": "mqtt-broker",
   "name": "HiveMQ",
   "broker": "broker.hivemq.com",
@@ -24,47 +24,47 @@
   "willTopic": ""
  },
  {
-  "id": "ui_base",
+  "id": "hv_base",
   "type": "ui-base",
   "name": "Mini Hava Durumu İstasyonu",
-  "path": "/dashboard",
+  "path": "/havadurumu",
   "includeClientData": true,
   "acceptsClientConfig": [
    "ui-notification",
    "ui-control"
   ],
   "showPathInSidebar": false,
-  "showPageTitle": true,
-  "navigationStyle": "default",
-  "titleBarStyle": "default"
+  "showPageTitle": false,
+  "navigationStyle": "none",
+  "titleBarStyle": "hidden"
  },
  {
-  "id": "ui_theme",
+  "id": "hv_theme",
   "type": "ui-theme",
-  "name": "Hava Teması",
+  "name": "Hava Koyu Tema",
   "colors": {
-   "surface": "#0e7490",
-   "primary": "#0e7490",
-   "bgPage": "#f1f5f9",
-   "groupBg": "#ffffff",
-   "groupOutline": "#cbd5e1"
+   "surface": "#0b1220",
+   "primary": "#06b6d4",
+   "bgPage": "#0b1220",
+   "groupBg": "transparent",
+   "groupOutline": "transparent"
   },
   "sizes": {
-   "pagePadding": "12px",
-   "groupGap": "12px",
-   "groupBorderRadius": "12px",
-   "widgetGap": "12px"
+   "pagePadding": "0px",
+   "groupGap": "0px",
+   "groupBorderRadius": "0px",
+   "widgetGap": "0px"
   }
  },
  {
-  "id": "ui_page",
+  "id": "hv_page",
   "type": "ui-page",
   "name": "Hava Durumu",
-  "ui": "ui_base",
-  "path": "/page1",
+  "ui": "hv_base",
+  "path": "/",
   "icon": "weather-partly-cloudy",
   "layout": "grid",
-  "theme": "ui_theme",
+  "theme": "hv_theme",
   "breakpoints": [
    {
     "name": "Default",
@@ -93,70 +93,92 @@
   "disabled": "false"
  },
  {
-  "id": "grp_olcum",
+  "id": "hv_group",
   "type": "ui-group",
-  "name": "Anlık Ölçümler",
-  "page": "ui_page",
+  "name": "Hava",
+  "page": "hv_page",
   "width": "12",
   "height": "1",
   "order": 1,
-  "showTitle": true,
-  "className": "",
+  "showTitle": false,
+  "className": "hv-grp",
   "visible": "true",
   "disabled": "false"
  },
  {
-  "id": "grp_durum",
-  "type": "ui-group",
-  "name": "Durum",
-  "page": "ui_page",
-  "width": "12",
-  "height": "1",
-  "order": 2,
-  "showTitle": true,
+  "id": "hv_style",
+  "type": "ui-template",
+  "z": "hv_tab",
+  "group": "",
+  "page": "hv_page",
+  "ui": "",
+  "name": "Sayfa stili",
+  "order": 0,
+  "width": 0,
+  "height": 0,
+  "head": "",
+  "format": "/* Sayfa genel görünümü: koyu degrade, üst çubuk ve grup kartı gizli */\n.v-application, .v-application__wrap, .v-main, body { background: radial-gradient(1200px 700px at 15% -10%, #134e6b 0%, transparent 60%), radial-gradient(1000px 600px at 100% 110%, #3b2a7a 0%, transparent 55%), #0b1220 !important; }\n.v-toolbar, header.v-app-bar, .v-app-bar { display: none !important; }\n.v-main { padding-top: 0 !important; --v-layout-top: 0px !important; }\n.hv-grp, .hv-grp.nrdb-ui-group, .nrdb-ui-group.hv-grp { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }\n.hv-grp .v-card-title, .hv-grp .nrdb-ui-group-title { display: none !important; }\n.nrdb-ui-page, .nrdb-layout--grid { padding: 14px !important; }\n",
+  "storeOutMessages": false,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "page:style",
   "className": "",
-  "visible": "true",
-  "disabled": "false"
+  "x": 420,
+  "y": 300,
+  "wires": [
+   []
+  ]
  },
  {
-  "id": "grp_gecmis",
-  "type": "ui-group",
-  "name": "Geçmiş (son 1 saat)",
-  "page": "ui_page",
-  "width": "12",
-  "height": "1",
-  "order": 3,
-  "showTitle": true,
+  "id": "hv_panel",
+  "type": "ui-template",
+  "z": "hv_tab",
+  "group": "hv_group",
+  "page": "",
+  "ui": "",
+  "name": "Hava paneli",
+  "order": 1,
+  "width": 12,
+  "height": 0,
+  "head": "",
+  "format": "<template>\n  <div class=\"hv\">\n    <div class=\"hv-top\">\n      <div class=\"hv-title\">\n        <div class=\"hv-logo\">\n          <svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5z\"/></svg>\n        </div>\n        <div>\n          <h1>Mini Hava Durumu İstasyonu</h1>\n          <p>ESP32 · BME280 · GUVA-S12SD · Yağmur sensörü</p>\n        </div>\n      </div>\n      <div class=\"hv-status\" :class=\"canli ? 'on' : 'off'\">\n        <span class=\"dot\"></span>\n        <span v-if=\"d\">{{ canli ? 'Canlı' : 'Veri bekleniyor' }} · {{ saat }} <small>({{ yas }})</small></span>\n        <span v-else>Veri bekleniyor…</span>\n      </div>\n    </div>\n\n    <div class=\"hv-grid\">\n      <!-- Sıcaklık -->\n      <div class=\"card\">\n        <div class=\"lbl\">Sıcaklık</div>\n        <div class=\"val\" :style=\"{color: sicakRenk}\">{{ f(d && d.sicaklik, 1) }}<span class=\"unit\">°C</span></div>\n        <div class=\"bar grad-temp\"><i class=\"mark\" :style=\"{left: pct(d && d.sicaklik, -10, 50) + '%'}\"></i></div>\n        <div class=\"scale\"><span>-10</span><span>50 °C</span></div>\n        <div class=\"sub\">En düşük {{ f(mn.sicaklik, 1) }} · En yüksek {{ f(mx.sicaklik, 1) }}</div>\n      </div>\n\n      <!-- Nem -->\n      <div class=\"card\">\n        <div class=\"lbl\">Nem</div>\n        <div class=\"val\" style=\"color:#38bdf8\">{{ f(d && d.nem, 0) }}<span class=\"unit\">%</span></div>\n        <div class=\"bar\"><b class=\"fill\" style=\"background:linear-gradient(90deg,#0ea5e9,#38bdf8)\" :style=\"{width: pct(d && d.nem, 0, 100) + '%'}\"></b></div>\n        <div class=\"scale\"><span>0</span><span>100 %</span></div>\n        <div class=\"sub\">{{ nemYorum }}</div>\n      </div>\n\n      <!-- Basınç -->\n      <div class=\"card\">\n        <div class=\"lbl\">Basınç</div>\n        <div class=\"val\" style=\"color:#a78bfa\">{{ f(d && d.basinc, 1) }}<span class=\"unit\">hPa</span></div>\n        <div class=\"bar\"><i class=\"mark\" style=\"background:#a78bfa\" :style=\"{left: pct(d && d.basinc, 950, 1050) + '%'}\"></i></div>\n        <div class=\"scale\"><span>950</span><span>1050 hPa</span></div>\n        <div class=\"sub\">{{ basincYorum }}</div>\n      </div>\n\n      <!-- UV -->\n      <div class=\"card\">\n        <div class=\"lbl\">UV İndeksi</div>\n        <div class=\"val\" :style=\"{color: uv.renk}\">{{ f(d && d.uv, 1) }}<span class=\"chip\" :style=\"{background: uv.renk}\">{{ uv.ad }}</span></div>\n        <div class=\"bar uvscale\"><i class=\"mark\" :style=\"{left: pct(d && d.uv, 0, 11) + '%'}\"></i></div>\n        <div class=\"scale\"><span>0</span><span>11+</span></div>\n        <div class=\"sub\">Sensör çıkışı {{ f(d && d.uv_mv, 0) }} mV</div>\n      </div>\n\n      <!-- Yağmur -->\n      <div class=\"card\">\n        <div class=\"lbl\">Yağmur</div>\n        <div class=\"val\" :style=\"{color: yagmur.renk}\">{{ f(d && d.yagmur, 0) }}<span class=\"unit\">%</span><span class=\"chip\" :style=\"{background: yagmur.renk}\">{{ yagmur.ad }}</span></div>\n        <div class=\"bar\"><b class=\"fill\" :style=\"{width: pct(d && d.yagmur, 0, 100) + '%', background: yagmur.renk}\"></b></div>\n        <div class=\"scale\"><span>Kuru</span><span>Sağanak</span></div>\n        <div class=\"sub\">Sensör çıkışı {{ f(d && d.yagmur_mv, 0) }} mV</div>\n      </div>\n\n      <!-- Geçmiş -->\n      <div class=\"card hist\">\n        <div class=\"lbl\">Geçmiş <small>(son {{ hist.length }} ölçüm)</small></div>\n        <svg viewBox=\"0 0 300 90\" preserveAspectRatio=\"none\" class=\"spark\">\n          <line x1=\"0\" y1=\"45\" x2=\"300\" y2=\"45\" class=\"gl\"/>\n          <polyline :points=\"yol('sicaklik')\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"2.2\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/>\n          <polyline :points=\"yol('nem')\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/>\n        </svg>\n        <div class=\"legend\"><span><i style=\"background:#fb923c\"></i>Sıcaklık</span><span><i style=\"background:#38bdf8\"></i>Nem</span></div>\n      </div>\n    </div>\n\n    <div class=\"hv-foot\">Veriler MQTT ile her uyanışta (~30 sn) güncellenir · Balıkesir Üniversitesi · Gömülü Sistemler</div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { d: null, ts: null, now: Date.now(), hist: [], mn: {}, mx: {} }\n  },\n  computed: {\n    canli() { return this.ts && (this.now - this.ts) < 120000 },\n    saat() { return this.ts ? new Date(this.ts).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }) : '' },\n    yas() {\n      if (!this.ts) return ''\n      const s = Math.max(0, Math.round((this.now - this.ts) / 1000))\n      return s < 60 ? s + ' sn önce' : Math.round(s / 60) + ' dk önce'\n    },\n    sicakRenk() {\n      const t = this.d ? this.d.sicaklik : 20\n      if (t < 5) return '#60a5fa'\n      if (t < 18) return '#2dd4bf'\n      if (t < 28) return '#4ade80'\n      if (t < 35) return '#fb923c'\n      return '#f87171'\n    },\n    nemYorum() {\n      if (!this.d) return '–'\n      const n = this.d.nem\n      return n < 30 ? 'Kuru hava' : n < 60 ? 'Konforlu' : n < 80 ? 'Nemli' : 'Çok nemli'\n    },\n    basincYorum() {\n      if (!this.d) return '–'\n      const b = this.d.basinc\n      return b < 1009 ? 'Düşük basınç (değişken hava)' : b <= 1022 ? 'Normal basınç' : 'Yüksek basınç (açık hava)'\n    },\n    uv() {\n      const u = this.d ? this.d.uv : 0\n      if (u >= 11) return { ad: 'Aşırı', renk: '#a855f7' }\n      if (u >= 8) return { ad: 'Çok yüksek', renk: '#ef4444' }\n      if (u >= 6) return { ad: 'Yüksek', renk: '#f97316' }\n      if (u >= 3) return { ad: 'Orta', renk: '#facc15' }\n      return { ad: 'Düşük', renk: '#4ade80' }\n    },\n    yagmur() {\n      const y = this.d ? this.d.yagmur : 0\n      if (y >= 50) return { ad: 'Yağıyor', renk: '#38bdf8' }\n      if (y >= 10) return { ad: 'Hafif ıslak', renk: '#22d3ee' }\n      return { ad: 'Kuru', renk: '#94a3b8' }\n    }\n  },\n  methods: {\n    f(v, n) {\n      return (v === null || v === undefined || isNaN(v)) ? '–' : Number(v).toFixed(n).replace('.', ',')\n    },\n    pct(v, a, b) {\n      if (v === null || v === undefined || isNaN(v)) return 0\n      return Math.max(0, Math.min(100, (v - a) / (b - a) * 100))\n    },\n    yol(k) {\n      const h = this.hist\n      if (h.length < 2) return ''\n      const v = h.map(x => x[k])\n      const a = Math.min(...v), b = Math.max(...v)\n      const r = (b - a) || 1\n      return v.map((y, i) => (i / (v.length - 1) * 300).toFixed(1) + ',' + (80 - (y - a) / r * 70).toFixed(1)).join(' ')\n    },\n    gelen(msg) {\n      let p = msg && msg.payload\n      if (typeof p === 'string') { try { p = JSON.parse(p) } catch (e) { return } }\n      if (!p || typeof p !== 'object') return\n      this.d = p\n      this.ts = Date.now()\n      this.now = this.ts\n      ;['sicaklik'].forEach(k => {\n        this.mn[k] = this.mn[k] === undefined ? p[k] : Math.min(this.mn[k], p[k])\n        this.mx[k] = this.mx[k] === undefined ? p[k] : Math.max(this.mx[k], p[k])\n      })\n      this.hist.push({ sicaklik: p.sicaklik, nem: p.nem })\n      if (this.hist.length > 90) this.hist.shift()\n      try { localStorage.setItem('hv_hist', JSON.stringify({ h: this.hist, mn: this.mn, mx: this.mx })) } catch (e) {}\n    }\n  },\n  mounted() {\n    try {\n      const s = JSON.parse(localStorage.getItem('hv_hist') || 'null')\n      if (s && Array.isArray(s.h)) { this.hist = s.h.slice(-90); this.mn = s.mn || {}; this.mx = s.mx || {} }\n    } catch (e) {}\n    this.$socket.on('msg-input:' + this.id, this.gelen)\n    this.timer = setInterval(() => { this.now = Date.now() }, 5000)\n  },\n  unmounted() {\n    this.$socket.off('msg-input:' + this.id, this.gelen)\n    clearInterval(this.timer)\n  }\n}\n</script>\n\n<style>\n.hv { height: calc(100vh - 28px); min-height: 520px; display: flex; flex-direction: column; gap: 2vh; color: #e2e8f0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }\n.hv-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }\n.hv-title { display: flex; align-items: center; gap: 14px; }\n.hv-logo { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #06b6d4, #6366f1); box-shadow: 0 6px 20px rgba(6,182,212,.35); }\n.hv h1 { margin: 0; font-size: clamp(18px, 2.6vh, 26px); font-weight: 700; letter-spacing: .2px; color: #fff; line-height: 1.15; }\n.hv-title p { margin: 2px 0 0; font-size: clamp(11px, 1.5vh, 13px); color: #94a3b8; }\n.hv-status { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); font-size: clamp(12px, 1.6vh, 14px); }\n.hv-status small { color: #94a3b8; }\n.hv-status .dot { width: 10px; height: 10px; border-radius: 50%; background: #64748b; }\n.hv-status.on .dot { background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.7); animation: hvp 1.8s infinite; }\n@keyframes hvp { 70% { box-shadow: 0 0 0 9px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }\n.hv-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2vh 1.4vw; }\n.card { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; padding: 2vh 1.4vw; border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.10); box-shadow: 0 10px 30px rgba(2,6,23,.35); backdrop-filter: blur(6px); overflow: hidden; }\n.lbl { font-size: clamp(11px, 1.6vh, 14px); text-transform: uppercase; letter-spacing: 1.6px; color: #94a3b8; font-weight: 600; }\n.lbl small { text-transform: none; letter-spacing: 0; font-weight: 400; }\n.val { font-size: clamp(34px, 8.5vh, 84px); font-weight: 800; line-height: 1; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }\n.unit { font-size: clamp(14px, 2.6vh, 24px); font-weight: 600; color: #94a3b8; }\n.chip { align-self: center; font-size: clamp(11px, 1.7vh, 15px); font-weight: 700; color: #0f172a; padding: 4px 12px; border-radius: 999px; }\n.bar { position: relative; height: 10px; border-radius: 99px; background: rgba(255,255,255,.12); }\n.bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; transition: width .6s ease; }\n.bar .mark { position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #0f172a; box-shadow: 0 0 0 2px rgba(255,255,255,.7); transform: translate(-50%, -50%); transition: left .6s ease; }\n.grad-temp { background: linear-gradient(90deg, #3b82f6, #22d3ee 30%, #4ade80 50%, #facc15 65%, #f97316 80%, #ef4444); }\n.uvscale { background: linear-gradient(90deg, #4ade80 0%, #4ade80 26%, #facc15 27%, #facc15 53%, #f97316 54%, #f97316 71%, #ef4444 72%, #ef4444 99%, #a855f7 100%); }\n.scale { display: flex; justify-content: space-between; font-size: clamp(10px, 1.4vh, 12px); color: #64748b; margin-top: -4px; }\n.sub { font-size: clamp(11px, 1.6vh, 14px); color: #94a3b8; }\n.hist .spark { flex: 1; min-height: 0; width: 100%; margin: 1vh 0; }\n.hist .gl { stroke: rgba(255,255,255,.12); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }\n.legend { display: flex; gap: 16px; font-size: clamp(11px, 1.6vh, 14px); color: #cbd5e1; }\n.legend i { display: inline-block; width: 12px; height: 4px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }\n.hv-foot { text-align: center; font-size: clamp(10px, 1.4vh, 12px); color: #64748b; }\n@media (max-width: 900px) {\n  .hv { height: auto; }\n  .hv-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; }\n}\n@media (max-width: 560px) { .hv-grid { grid-template-columns: 1fr; } }\n</style>\n",
+  "storeOutMessages": true,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
   "className": "",
-  "visible": "true",
-  "disabled": "false"
+  "x": 420,
+  "y": 200,
+  "wires": [
+   []
+  ]
  },
  {
-  "id": "mqtt_in",
+  "id": "hv_mqtt",
   "type": "mqtt in",
-  "z": "tab1",
+  "z": "hv_tab",
   "name": "ESP32 verisi",
   "topic": "baun/hava-ulku-7421/veri",
   "qos": "0",
   "datatype": "auto-detect",
-  "broker": "broker",
+  "broker": "hv_broker",
   "nl": false,
   "rap": true,
   "rh": 0,
   "inputs": 0,
   "x": 130,
-  "y": 240,
+  "y": 200,
   "wires": [
    [
-    "fn",
-    "dbg"
+    "hv_panel",
+    "hv_dbg"
    ]
   ]
  },
  {
-  "id": "dbg",
+  "id": "hv_dbg",
   "type": "debug",
-  "z": "tab1",
+  "z": "hv_tab",
   "name": "ham veri",
   "active": true,
   "tosidebar": true,
@@ -167,413 +189,5 @@
   "x": 340,
   "y": 120,
   "wires": []
- },
- {
-  "id": "fn",
-  "type": "function",
-  "z": "tab1",
-  "name": "Değerlere ayır",
-  "func": "const d = msg.payload;\nif (typeof d !== 'object' || d === null) return null;\n\n// UV seviyesi\nlet uvEtiket = 'Düşük';\nif (d.uv >= 11) uvEtiket = 'Aşırı';\nelse if (d.uv >= 8) uvEtiket = 'Çok yüksek';\nelse if (d.uv >= 6) uvEtiket = 'Yüksek';\nelse if (d.uv >= 3) uvEtiket = 'Orta';\n\n// Yağmur durumu\nlet yagmurEtiket = 'Kuru';\nif (d.yagmur >= 50) yagmurEtiket = 'Yağıyor';\nelse if (d.yagmur >= 10) yagmurEtiket = 'Hafif ıslak';\n\n// Son güncelleme (İstanbul saati)\nconst zaman = new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' });\n\nreturn [\n  { payload: d.sicaklik },\n  { payload: d.nem },\n  { payload: d.basinc },\n  { payload: d.uv },\n  { payload: d.yagmur },\n  { payload: d.sicaklik, topic: 'Sıcaklık (°C)' },\n  { payload: d.nem, topic: 'Nem (%)' },\n  { payload: uvEtiket + ' (' + d.uv + ')' },\n  { payload: yagmurEtiket + ' (%' + d.yagmur + ')' },\n  { payload: zaman }\n];",
-  "outputs": 10,
-  "noerr": 0,
-  "initialize": "",
-  "finalize": "",
-  "libs": [],
-  "x": 340,
-  "y": 240,
-  "wires": [
-   [
-    "g1"
-   ],
-   [
-    "g2"
-   ],
-   [
-    "g3"
-   ],
-   [
-    "g4"
-   ],
-   [
-    "g5"
-   ],
-   [
-    "c1"
-   ],
-   [
-    "c2"
-   ],
-   [
-    "t1"
-   ],
-   [
-    "t2"
-   ],
-   [
-    "t3"
-   ]
-  ]
- },
- {
-  "id": "g1",
-  "type": "ui-gauge",
-  "z": "tab1",
-  "name": "Sıcaklık",
-  "group": "grp_olcum",
-  "order": 1,
-  "width": 4,
-  "height": 4,
-  "gtype": "gauge-half",
-  "gstyle": "needle",
-  "title": "Sıcaklık",
-  "units": "°C",
-  "icon": "",
-  "prefix": "",
-  "suffix": "",
-  "segments": [
-   {
-    "from": -10,
-    "color": "#3b82f6"
-   },
-   {
-    "from": 15,
-    "color": "#5cd65c"
-   },
-   {
-    "from": 30,
-    "color": "#ef4444"
-   }
-  ],
-  "min": -10,
-  "max": 50,
-  "sizeThickness": 16,
-  "sizeGap": 4,
-  "sizeKeyThickness": 8,
-  "styleRounded": true,
-  "styleGlow": false,
-  "className": "",
-  "x": 700,
-  "y": 80,
-  "wires": []
- },
- {
-  "id": "g2",
-  "type": "ui-gauge",
-  "z": "tab1",
-  "name": "Nem",
-  "group": "grp_olcum",
-  "order": 2,
-  "width": 4,
-  "height": 4,
-  "gtype": "gauge-half",
-  "gstyle": "needle",
-  "title": "Nem",
-  "units": "%",
-  "icon": "",
-  "prefix": "",
-  "suffix": "",
-  "segments": [
-   {
-    "from": 0,
-    "color": "#0094ce"
-   }
-  ],
-  "min": 0,
-  "max": 100,
-  "sizeThickness": 16,
-  "sizeGap": 4,
-  "sizeKeyThickness": 8,
-  "styleRounded": true,
-  "styleGlow": false,
-  "className": "",
-  "x": 700,
-  "y": 140,
-  "wires": []
- },
- {
-  "id": "g3",
-  "type": "ui-gauge",
-  "z": "tab1",
-  "name": "Basınç",
-  "group": "grp_olcum",
-  "order": 3,
-  "width": 4,
-  "height": 4,
-  "gtype": "gauge-half",
-  "gstyle": "needle",
-  "title": "Basınç",
-  "units": "hPa",
-  "icon": "",
-  "prefix": "",
-  "suffix": "",
-  "segments": [
-   {
-    "from": 950,
-    "color": "#8b5cf6"
-   }
-  ],
-  "min": 950,
-  "max": 1050,
-  "sizeThickness": 16,
-  "sizeGap": 4,
-  "sizeKeyThickness": 8,
-  "styleRounded": true,
-  "styleGlow": false,
-  "className": "",
-  "x": 700,
-  "y": 200,
-  "wires": []
- },
- {
-  "id": "g4",
-  "type": "ui-gauge",
-  "z": "tab1",
-  "name": "UV İndeksi",
-  "group": "grp_olcum",
-  "order": 4,
-  "width": 6,
-  "height": 4,
-  "gtype": "gauge-half",
-  "gstyle": "needle",
-  "title": "UV İndeksi",
-  "units": "",
-  "icon": "",
-  "prefix": "",
-  "suffix": "",
-  "segments": [
-   {
-    "from": 0,
-    "color": "#5cd65c"
-   },
-   {
-    "from": 3,
-    "color": "#facc15"
-   },
-   {
-    "from": 6,
-    "color": "#f97316"
-   },
-   {
-    "from": 8,
-    "color": "#ef4444"
-   }
-  ],
-  "min": 0,
-  "max": 11,
-  "sizeThickness": 16,
-  "sizeGap": 4,
-  "sizeKeyThickness": 8,
-  "styleRounded": true,
-  "styleGlow": false,
-  "className": "",
-  "x": 700,
-  "y": 260,
-  "wires": []
- },
- {
-  "id": "g5",
-  "type": "ui-gauge",
-  "z": "tab1",
-  "name": "Yağmur",
-  "group": "grp_olcum",
-  "order": 5,
-  "width": 6,
-  "height": 4,
-  "gtype": "gauge-half",
-  "gstyle": "needle",
-  "title": "Yağmur",
-  "units": "%",
-  "icon": "",
-  "prefix": "",
-  "suffix": "",
-  "segments": [
-   {
-    "from": 0,
-    "color": "#0094ce"
-   }
-  ],
-  "min": 0,
-  "max": 100,
-  "sizeThickness": 16,
-  "sizeGap": 4,
-  "sizeKeyThickness": 8,
-  "styleRounded": true,
-  "styleGlow": false,
-  "className": "",
-  "x": 700,
-  "y": 320,
-  "wires": []
- },
- {
-  "id": "t1",
-  "type": "ui-text",
-  "z": "tab1",
-  "group": "grp_durum",
-  "order": 1,
-  "width": 12,
-  "height": 1,
-  "name": "UV seviyesi",
-  "label": "UV seviyesi",
-  "format": "{{msg.payload}}",
-  "layout": "row-spread",
-  "style": false,
-  "font": "",
-  "fontSize": 18,
-  "color": "#334155",
-  "wrapText": false,
-  "className": "",
-  "x": 700,
-  "y": 400,
-  "wires": []
- },
- {
-  "id": "t2",
-  "type": "ui-text",
-  "z": "tab1",
-  "group": "grp_durum",
-  "order": 2,
-  "width": 12,
-  "height": 1,
-  "name": "Yağmur durumu",
-  "label": "Yağmur durumu",
-  "format": "{{msg.payload}}",
-  "layout": "row-spread",
-  "style": false,
-  "font": "",
-  "fontSize": 18,
-  "color": "#334155",
-  "wrapText": false,
-  "className": "",
-  "x": 700,
-  "y": 460,
-  "wires": []
- },
- {
-  "id": "t3",
-  "type": "ui-text",
-  "z": "tab1",
-  "group": "grp_durum",
-  "order": 3,
-  "width": 12,
-  "height": 1,
-  "name": "Son güncelleme",
-  "label": "Son güncelleme",
-  "format": "{{msg.payload}}",
-  "layout": "row-spread",
-  "style": false,
-  "font": "",
-  "fontSize": 18,
-  "color": "#334155",
-  "wrapText": false,
-  "className": "",
-  "x": 700,
-  "y": 520,
-  "wires": []
- },
- {
-  "id": "c1",
-  "type": "ui-chart",
-  "z": "tab1",
-  "name": "Sıcaklık geçmişi",
-  "group": "grp_gecmis",
-  "label": "Sıcaklık geçmişi",
-  "order": 1,
-  "chartType": "line",
-  "category": "topic",
-  "categoryType": "msg",
-  "xAxisLabel": "",
-  "xAxisProperty": "",
-  "xAxisPropertyType": "timestamp",
-  "xAxisType": "time",
-  "xAxisFormat": "",
-  "xAxisFormatType": "auto",
-  "yAxisLabel": "°C",
-  "yAxisProperty": "payload",
-  "yAxisPropertyType": "msg",
-  "ymin": "",
-  "ymax": "",
-  "action": "append",
-  "stackSeries": false,
-  "pointShape": "circle",
-  "pointRadius": 4,
-  "showLegend": false,
-  "removeOlder": 1,
-  "removeOlderUnit": "3600",
-  "removeOlderPoints": "",
-  "colors": [
-   "#0e7490",
-   "#ff7f0e",
-   "#2ca02c"
-  ],
-  "textColor": [
-   "#666666"
-  ],
-  "textColorDefault": true,
-  "gridColor": [
-   "#e5e5e5"
-  ],
-  "gridColorDefault": true,
-  "width": 6,
-  "height": 5,
-  "className": "",
-  "interpolation": "linear",
-  "x": 700,
-  "y": 600,
-  "wires": [
-   []
-  ]
- },
- {
-  "id": "c2",
-  "type": "ui-chart",
-  "z": "tab1",
-  "name": "Nem geçmişi",
-  "group": "grp_gecmis",
-  "label": "Nem geçmişi",
-  "order": 2,
-  "chartType": "line",
-  "category": "topic",
-  "categoryType": "msg",
-  "xAxisLabel": "",
-  "xAxisProperty": "",
-  "xAxisPropertyType": "timestamp",
-  "xAxisType": "time",
-  "xAxisFormat": "",
-  "xAxisFormatType": "auto",
-  "yAxisLabel": "%",
-  "yAxisProperty": "payload",
-  "yAxisPropertyType": "msg",
-  "ymin": "",
-  "ymax": "",
-  "action": "append",
-  "stackSeries": false,
-  "pointShape": "circle",
-  "pointRadius": 4,
-  "showLegend": false,
-  "removeOlder": 1,
-  "removeOlderUnit": "3600",
-  "removeOlderPoints": "",
-  "colors": [
-   "#0e7490",
-   "#ff7f0e",
-   "#2ca02c"
-  ],
-  "textColor": [
-   "#666666"
-  ],
-  "textColorDefault": true,
-  "gridColor": [
-   "#e5e5e5"
-  ],
-  "gridColorDefault": true,
-  "width": 6,
-  "height": 5,
-  "className": "",
-  "interpolation": "linear",
-  "x": 700,
-  "y": 660,
-  "wires": [
-   []
-  ]
  }
 ]

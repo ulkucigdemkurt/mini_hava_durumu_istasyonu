@@ -101,7 +101,7 @@ Geliştirme sırası: önce `donanim_test` ile kablolama doğrulandı, sonra web
    - `Adafruit SSD1306` (bağımlılığı ile: Adafruit GFX Library)
    - `PubSubClient` (Nick O'Leary)
 4. Kartın USB sürücüsü yoksa Windows'ta **Silicon Labs CP210x VCP** sürücüsünü kurun. 64 bit Windows için `CP210xVCPInstaller_x64.exe` kullanılır. Kurulumdan sonra kart bir COM portu olarak görünür.
-5. `hava_istasyonu_deepsleep.ino` dosyasını açın ve en üstteki iki satırı kendi Wi-Fi bilgilerinizle doldurun:
+5. `hava_istasyonu_deepsleep.ino` dosyasını açın ve en üstteki iki satırı **kendi** Wi-Fi bilgilerinizle değiştirin:
    ```cpp
    const char* WIFI_SSID = "WIFI_ADINIZ";
    const char* WIFI_PASS = "WIFI_SIFRENIZ";
@@ -146,13 +146,19 @@ Herkese açık bir broker kullanıldığı için topic'i kendinize özel tutun. 
    npm install -g node-red
    node-red
    ```
-   Pencereyi kapatmayın, kapanırsa Node-RED durur.
+   Bu pencereyi kapatmayın, kapanırsa Node-RED durur ve panel "Lost connection" hatası verir.
 2. Tarayıcıda `http://localhost:1880` adresini açın.
-3. Menü → **Manage palette** → **Install** sekmesinden `@flowfuse/node-red-dashboard` paketini kurun.
+3. Menü (☰) → **Manage palette** → **Install** sekmesinden `@flowfuse/node-red-dashboard` paketini kurun.
 4. Menü → **Import** ile [`node_red/node_red_akis.json`](node_red/node_red_akis.json) dosyasını içe aktarın ve **Deploy**'a basın.
-5. Paneli `http://localhost:1880/dashboard` adresinde açın.
+5. Paneli `http://localhost:1880/havadurumu` adresinde açın.
 
-Panelde sıcaklık, nem, basınç, UV ve yağmur göstergeleri, UV seviyesi ("Düşük / Orta / Yüksek ..."), yağmur durumu ("Kuru / Hafif ıslak / Yağıyor"), son güncelleme saati ve son 1 saatin sıcaklık ve nem grafiği bulunur.
+Panel tek ekrana sığar (kaydırma gerekmez), koyu temalıdır ve ESP32'den gelen MQTT verisini canlı gösterir:
+
+- Sıcaklık, nem, basınç, UV indeksi ve yağmur kartları (renkli çubuk ve kısa yorum: "Konforlu", "Düşük basınç", "Kuru" gibi).
+- Sıcaklık ve nem için geçmiş grafiği (son 90 ölçüm, tarayıcıda saklanır).
+- Üstte "Canlı · son güncelleme saati" göstergesi.
+
+Not: Eski bir sürümden güncelliyorsanız önce eski Node-RED sekmelerini silin, sonra yeni dosyayı içe aktarın.
 
 ## Deep sleep ve buton
 
@@ -189,4 +195,4 @@ Not: Kart USB/adaptör ile beslendiği ve sensörler uyku sırasında da 3V3'te 
 
 ## Güvenlik notu
 
-Wi-Fi adı ve şifresi gerçek değerlerle bu depoya **yüklenmemelidir**. Kodlarda yer tutucu (`WIFI_ADINIZ`, `WIFI_SIFRENIZ`) bırakılmıştır. Gerçek değerleri yalnızca kendi bilgisayarınızda yazın. Depo herkese açıksa, geçmişte bir şifre yüklendiyse Wi-Fi şifresini değiştirmek gerekir, çünkü git geçmişi eski sürümleri saklar.
+Koddaki Wi-Fi adı ve şifresi geliştirme sırasında kullanılan kendi test ağıma aittir. **Kendi ağınızın bilgilerini yazın.** Kendi projenizi herkese açık bir depoya koyacaksanız Wi-Fi bilgilerini yer tutucuyla (`WIFI_ADINIZ`, `WIFI_SIFRENIZ`) bırakın. Depoya bir kez yüklenen bilgi git geçmişinde kalır, bu durumda Wi-Fi şifresini değiştirmek gerekir.
