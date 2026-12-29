@@ -10,8 +10,15 @@ ESP32, bir BME280 (sıcaklık, nem, basınç), bir GUVA-S12SD UV sensörü ve bi
   yağmur)       └──► Wi-Fi ──► MQTT broker ──► Node-RED paneli
 ```
 
+## Demo videosu
+
+[![Demo videosu](https://img.youtube.com/vi/5YO3zKb7BrU/hqdefault.jpg)](https://youtu.be/5YO3zKb7BrU)
+
+İzlemek için görsele ya da [bu bağlantıya](https://youtu.be/5YO3zKb7BrU) tıklayın.
+
 ## İçindekiler
 
+- [Demo videosu](#demo-videosu)
 - [Donanım](#donanım)
 - [Bağlantılar (kablolama)](#bağlantılar-kablolama)
 - [Klasör yapısı](#klasör-yapısı)
