@@ -152,12 +152,15 @@ Herkese açık bir broker kullanıldığı için topic'i kendinize özel tutun. 
 4. Menü → **Import** ile [`node_red/node_red_akis.json`](node_red/node_red_akis.json) dosyasını içe aktarın ve **Deploy**'a basın.
 5. Paneli `http://localhost:1880/dashboard` adresinde açın.
 
-Panel tek ekrana sığar (kaydırma gerekmez), koyu temalıdır ve ESP32'den gelen MQTT verisini canlı gösterir. Üzerinde **buğulu cam efekti** vardır: sis yoğunluğu nem değerine göre değişir, yağmur sensörü ıslaklık gösterirse cama damlalar düşer ve süzülür. Fareyi gezdirerek camı silebilirsiniz, sis yavaşça geri gelir.
+Panel tek ekrana sığar (kaydırma gerekmez). Arka plan **hava durumuna göre değişen bir gökyüzü sahnesidir**:
 
+- **Yağmur sensörü ıslaklık gösterirse:** koyu bulutlu gökyüzü, yağan yağmur çizgileri ve yere düşen damla halkaları.
+- **Gündüz UV 3 ve üzerindeyse:** mavi gökyüzünde parlayan güneş, dönen ışınlar ve parlama halkaları (UV arttıkça güneş büyür).
+- **Gece (19:00-06:00):** yıldızlı gökyüzü, ay ve ara sıra kayan yıldız.
+- **Sakin ve bulutlu hava:** yumuşak mavi gökyüzü ve akan bulutlar.
+- **Nem yüksekse (%60 üstü):** ekran buğulanır. Fareyi gezdirerek camı silebilirsiniz, sis birkaç saniyede geri gelir. Nem arttıkça sis yoğunlaşır.
 
-- Sıcaklık, nem, basınç, UV indeksi ve yağmur kartları (renkli çubuk ve kısa yorum: "Konforlu", "Düşük basınç", "Kuru" gibi).
-- Sıcaklık ve nem için geçmiş grafiği (son 90 ölçüm, tarayıcıda saklanır).
-- Üstte "Canlı · son güncelleme saati" göstergesi.
+Ekranda büyük sıcaklık değeri, hava durumu yazısı, en düşük/en yüksek sıcaklık, nem, basınç, UV ve yağmur kartları ve sıcaklık ile nem geçmiş grafiği (son 90 ölçüm, tarayıcıda saklanır) bulunur. Üstte "Canlı · son güncelleme saati" göstergesi vardır.
 
 Not: Eski bir sürümden güncelliyorsanız önce eski Node-RED sekmelerini silin, sonra yeni dosyayı içe aktarın.
 
