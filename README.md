@@ -115,7 +115,7 @@ Kodun başındaki ayarlar:
 |---|---|---|
 | `SLEEP_SEC` | 20 | Uyku süresi (saniye) |
 | `SHOW_MS` | 10000 | Uyanıkken OLED'in yanık kalma süresi (ms) |
-| `LIVE_INTERVAL_MS` | 5000 | Canlı modda ölçüm aralığı (ms) |
+| `LIVE_INTERVAL_MS` | 2000 | Canlı modda ölçüm aralığı (ms) |
 | `LIVE_MAX_MS` | 300000 | Canlı mod en fazla bu kadar sürer (5 dk), sonra otomatik uykuya geçer |
 | `MQTT_SERVER` | `broker.hivemq.com` | MQTT broker adresi |
 | `MQTT_TOPIC` | `baun/hava-ulku-7421/veri` | Verinin gönderildiği konu (topic) |
@@ -179,7 +179,7 @@ Uyanma nedeni Serial Monitor'de yazar (`Sebep: zamanlayici` ya da `Sebep: BUTON`
 
 **Buton = canlı mod anahtarı.** Kart normalde hep deep sleep döngüsünde kalır. Buton yalnızca canlı modu açıp kapatır:
 
-- **Uykudayken bas:** kart hemen uyanır (`ext0`, GPIO27, basınca LOW), ekranda "CANLI MOD" yazar ve uyanık kalıp her 5 saniyede bir ölçüp gönderir.
+- **Uykudayken bas:** kart hemen uyanır (`ext0`, GPIO27, basınca LOW), ekranda "CANLI MOD" yazar ve uyanık kalıp her 2 saniyede bir ölçüp gönderir (MQTT bağlantısı açık kalır).
 - **Ekran açıkken (10 sn) bas:** aynı şekilde canlı moda geçer.
 - **Canlı moddayken tekrar bas:** ekranda "CANLI MOD KAPANIYOR" yazar, kart deep sleep döngüsüne döner.
 - Butona basılmazsa canlı mod 5 dakika sonra kendiliğinden kapanır.
